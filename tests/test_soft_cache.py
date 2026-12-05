@@ -7,12 +7,11 @@ toggling soft_validation on a source had zero effect until TTL expiry.
 """
 from __future__ import annotations
 
-import asyncio
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
-from datetime import datetime, timezone
 
 from iptv_aggregator.models import Channel
 from iptv_aggregator.validator import Validator
@@ -29,7 +28,7 @@ def _seed_cache(path: Path, url: str) -> None:
     path.write_text(json.dumps({url: {
         "ok": False,
         "error": "HTTP 403",
-        "checked_at": datetime.now(timezone.utc).isoformat(),
+        "checked_at": datetime.now(UTC).isoformat(),
     }}))
 
 
