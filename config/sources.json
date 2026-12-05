@@ -7308,6 +7308,23 @@
       "declared_urls": [
         "https://raw.githubusercontent.com/BuddyChewChew/tubi-scraper/refs/heads/main/tubi_playlist.m3u"
       ]
+    },
+    {
+      "id": "owlagg01",
+      "url": "https://bbishop-ai.github.io/owl-iptv-aggregator/playlist.m3u",
+      "kind": "playlist",
+      "enabled": true,
+      "cloud_compatible": true,
+      "force_us_english": true,
+      "skip_validation": true,
+      "unbudgeted": true,
+      "provenance": [
+        "Brad's owl-iptv-aggregator published US English playlist (mirror)",
+        "Brad 2026-12-04: everything on the aggregator must also be on owl-iptv; aggregator already validates its own links"
+      ],
+      "declared_urls": [
+        "https://bbishop-ai.github.io/owl-iptv-aggregator/playlist.m3u"
+      ]
     }
   ]
 }

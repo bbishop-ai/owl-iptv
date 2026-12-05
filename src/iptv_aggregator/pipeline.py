@@ -164,12 +164,15 @@ async def run(config_path: str) -> dict:
         preferred = {value.upper() for value in cfg["filter"]["countries"]["prefer"]}
         channels = [c for c in channels if c.country.upper() in preferred or (c.source_id == fixture_source_id and c.url in fixture_urls)]
     english_count = len(channels)
+    # Additive sources (grey overlay, aggregator mirror) bypass the shared
+    # validation budget; ``unbudgeted`` does so without the Grey group prefix.
+    unbudgeted = backup_sources | {source["id"] for source in sources if source.get("unbudgeted")}
     channels, prevalidation_removed = preselect_candidates(
         channels,
         cfg["validation"]["candidates_per_identity"],
         cfg["validation"]["total_candidate_limit"],
         cfg["validation"].get("candidates_per_identity_by_source"),
-        backup_sources,
+        unbudgeted,
         set(cfg["validation"].get("priority_tvg_ids") or []),
     )
     validator = Validator(work / "validation-cache.json", cfg["validation"]["timeout_seconds"], cfg["validation"]["concurrency"], cfg["validation"]["cache_ttl_hours"], cfg["validation"]["deep_probe_limit"])

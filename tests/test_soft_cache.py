@@ -7,8 +7,8 @@ toggling soft_validation on a source had zero effect until TTL expiry.
 """
 from __future__ import annotations
 
-import asyncio
 import json
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -28,7 +28,7 @@ def _seed_cache(path: Path, url: str) -> None:
     path.write_text(json.dumps({url: {
         "ok": False,
         "error": "HTTP 403",
-        "checked_at": "2026-11-26T20:00:00+00:00",
+        "checked_at": datetime.now(UTC).isoformat(),
     }}))
 
 
